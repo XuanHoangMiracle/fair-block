@@ -3,22 +3,22 @@ import os
 pygame.init()
 clock = pygame.time.Clock()
 
-pygame.display.set_caption("Rise Game")
+pygame.display.set_caption("Fairblock Game")
 screen = pygame.display.set_mode((600, 200))
 # load image
-icon = pygame.image.load(os.path.join("assets", "flash.png"))
+icon = pygame.image.load(os.path.join("assets", "nam.webp"))
 bg = pygame.image.load(os.path.join("assets", "background.png"))
-rise = pygame.image.load(os.path.join("assets", "rise.jpg"))
-flash = pygame.image.load(os.path.join("assets", "flash.png"))
+tree = pygame.image.load(os.path.join("assets", "tree.webp"))
+nam = pygame.image.load(os.path.join("assets", "nam.webp"))
 pygame.display.set_icon(icon)
-pygame.display.set_caption("Rise Game")
+pygame.display.set_caption("Fairblock Game")
 
-flash = pygame.transform.scale(flash, (40, 40))
-rise = pygame.transform.scale(rise, (40, 40))
+nam = pygame.transform.scale(nam, (40, 40))
+tree = pygame.transform.scale(tree, (40, 40))
 
 bg_x = bg_y = 0
-rise_x, rise_y = 600, 105
-flash_x, flash_y = 0, 105
+tree_x, tree_y = 600, 105
+nam_x, nam_y = 0, 105
 
 jum = False
 y_default = 4
@@ -30,7 +30,7 @@ game_play = True
 
 
 def check_collision():
-    if flash_hcn.colliderect(rise_hcn):
+    if nam_hcn.colliderect(tree_hcn):
         return False
     return True
 
@@ -62,24 +62,24 @@ while run:
         bg_x = bg_x - x_default
         if bg_x <= -600:
             bg_x = 0
-        rise_hcn = screen.blit(rise, (rise_x, rise_y))
-        rise_x = rise_x - x_default
-        if rise_x <= -10:
-            rise_x = 600
+        tree_hcn = screen.blit(tree, (tree_x, tree_y))
+        tree_x = tree_x - x_default
+        if tree_x <= -10:
+            tree_x = 600
 
-        flash_hcn = screen.blit(flash, (flash_x, flash_y))
-        if jum and flash_y > 50:
-            flash_y = flash_y - y_default
+        nam_hcn = screen.blit(nam, (nam_x, nam_y))
+        if jum and nam_y > 50:
+            nam_y = nam_y - y_default
         else:
             jum = False
-        if jum == False and flash_y < 105:
-            flash_y = flash_y + y_default
+        if jum == False and nam_y < 105:
+            nam_y = nam_y + y_default
         # hien thi diem
         score_show()
     else:
         bg_x = bg_y = 0
-        rise_x, rise_y = 600, 105
-        flash_x, flash_y = 0, 105
+        tree_x, tree_y = 600, 105
+        nam_x, nam_y = 0, 105
         score = 0
     game_play = check_collision()
     pygame.display.update()
